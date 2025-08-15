@@ -1,0 +1,526 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match puzzle app design brief */
+  --background: oklch(0.98 0.01 106.42);
+  --foreground: oklch(0.145 0.01 106.42);
+  --card: oklch(0.95 0.01 106.42);
+  --card-foreground: oklch(0.145 0.01 106.42);
+  --popover: oklch(0.98 0.01 106.42);
+  --popover-foreground: oklch(0.145 0.01 106.42);
+  --primary: oklch(0.624 0.194 292.84);
+  --primary-foreground: oklch(0.98 0.01 106.42);
+  --secondary: oklch(0.92 0.01 106.42);
+  --secondary-foreground: oklch(0.145 0.01 106.42);
+  --muted: oklch(0.92 0.01 106.42);
+  --muted-foreground: oklch(0.556 0.01 106.42);
+  --accent: oklch(0.664 0.216 328.36);
+  --accent-foreground: oklch(0.98 0.01 106.42);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.01 106.42);
+  --border: oklch(0.89 0.01 106.42);
+  --input: oklch(0.98 0.01 106.42);
+  --ring: oklch(0.624 0.194 292.84);
+  --chart-1: oklch(0.624 0.194 292.84);
+  --chart-2: oklch(0.664 0.216 328.36);
+  --chart-3: oklch(0.708 0.189 84.429);
+  --chart-4: oklch(0.6 0.118 184.704);
+  --chart-5: oklch(0.577 0.245 27.325);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.98 0.01 106.42);
+  --sidebar-foreground: oklch(0.145 0.01 106.42);
+  --sidebar-primary: oklch(0.624 0.194 292.84);
+  --sidebar-primary-foreground: oklch(0.98 0.01 106.42);
+  --sidebar-accent: oklch(0.92 0.01 106.42);
+  --sidebar-accent-foreground: oklch(0.145 0.01 106.42);
+  --sidebar-border: oklch(0.89 0.01 106.42);
+  --sidebar-ring: oklch(0.624 0.194 292.84);
+}
+
+.dark {
+  /* Updated dark mode tokens for puzzle app theme */
+  --background: oklch(0.145 0.01 106.42);
+  --foreground: oklch(0.98 0.01 106.42);
+  --card: oklch(0.205 0.01 106.42);
+  --card-foreground: oklch(0.98 0.01 106.42);
+  --popover: oklch(0.205 0.01 106.42);
+  --popover-foreground: oklch(0.98 0.01 106.42);
+  --primary: oklch(0.624 0.194 292.84);
+  --primary-foreground: oklch(0.98 0.01 106.42);
+  --secondary: oklch(0.269 0.01 106.42);
+  --secondary-foreground: oklch(0.98 0.01 106.42);
+  --muted: oklch(0.269 0.01 106.42);
+  --muted-foreground: oklch(0.708 0.01 106.42);
+  --accent: oklch(0.664 0.216 328.36);
+  --accent-foreground: oklch(0.98 0.01 106.42);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.01 106.42);
+  --border: oklch(0.269 0.01 106.42);
+  --input: oklch(0.269 0.01 106.42);
+  --ring: oklch(0.624 0.194 292.84);
+  --chart-1: oklch(0.624 0.194 292.84);
+  --chart-2: oklch(0.664 0.216 328.36);
+  --chart-3: oklch(0.708 0.189 84.429);
+  --chart-4: oklch(0.6 0.118 184.704);
+  --chart-5: oklch(0.577 0.245 27.325);
+  --sidebar: oklch(0.145 0.01 106.42);
+  --sidebar-foreground: oklch(0.98 0.01 106.42);
+  --sidebar-primary: oklch(0.624 0.194 292.84);
+  --sidebar-primary-foreground: oklch(0.98 0.01 106.42);
+  --sidebar-accent: oklch(0.269 0.01 106.42);
+  --sidebar-accent-foreground: oklch(0.98 0.01 106.42);
+  --sidebar-border: oklch(0.269 0.01 106.42);
+  --sidebar-ring: oklch(0.624 0.194 292.84);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Enhanced animations with more dramatic effects and new visual elements */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--primary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Added new dramatic animations for big graphics */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes neon-flicker {
+  0%,
+  100% {
+    text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 15px var(--primary);
+  }
+  50% {
+    text-shadow: 0 0 2px var(--primary), 0 0 5px var(--primary), 0 0 8px var(--primary);
+  }
+}
+
+@keyframes particle-explosion {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes geometric-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes wave-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes number-cascade {
+  0% {
+    transform: translateY(-20px) rotateX(90deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px) rotateX(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hologram-glitch {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: hue-rotate(0deg);
+  }
+  20% {
+    transform: translateX(-2px);
+    filter: hue-rotate(90deg);
+  }
+  40% {
+    transform: translateX(2px);
+    filter: hue-rotate(180deg);
+  }
+  60% {
+    transform: translateX(-1px);
+    filter: hue-rotate(270deg);
+  }
+  80% {
+    transform: translateX(1px);
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes success-burst {
+  0% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes error-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Animation classes for big graphics effects */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.bounce-in {
+  animation: bounce-in 0.6s ease-out;
+}
+
+.matrix-rain {
+  animation: matrix-rain 3s linear infinite;
+}
+
+.neon-flicker {
+  animation: neon-flicker 1.5s ease-in-out infinite;
+}
+
+.particle-explosion {
+  animation: particle-explosion 1s ease-out forwards;
+}
+
+.geometric-spin {
+  animation: geometric-spin 4s ease-in-out infinite;
+}
+
+.wave-pulse {
+  animation: wave-pulse 2s ease-out infinite;
+}
+
+.number-cascade {
+  animation: number-cascade 2s ease-in-out infinite;
+}
+
+.hologram-glitch {
+  animation: hologram-glitch 3s ease-in-out infinite;
+}
+
+.success-burst {
+  animation: success-burst 0.6s ease-out;
+}
+
+.error-shake {
+  animation: error-shake 0.5s ease-in-out;
+}
+
+/* Fix button and card interactivity by ensuring proper pointer events */
+/* Ensure all interactive elements are clickable */
+button,
+.cursor-pointer,
+[role="button"] {
+  pointer-events: auto !important;
+  user-select: none;
+}
+
+/* Fix card hover states that might block clicks */
+.cursor-pointer {
+  pointer-events: auto !important;
+}
+
+/* Ensure animations don't interfere with clicks */
+.float-animation,
+.pulse-glow,
+.bounce-in,
+.geometric-spin,
+.neon-flicker,
+.holographic-text {
+  pointer-events: auto;
+}
+
+/* Simplified theme toggle without complex animations */
+.simple-theme-toggle {
+  transition: opacity 0.2s ease-in-out, transform 0.1s ease-in-out;
+  pointer-events: auto !important;
+}
+
+.simple-theme-toggle:hover {
+  transform: scale(1.05);
+}
+
+.simple-theme-toggle svg {
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Enhanced level card interactivity */
+.level-card {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  user-select: none;
+}
+
+.level-card:hover {
+  pointer-events: auto !important;
+}
+
+/* Fix any pseudo-elements that might block clicks */
+.glow-border::before {
+  pointer-events: none !important;
+}
+
+/* Background particle effects */
+.particle-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.particle:nth-child(1) {
+  animation: matrix-rain 8s linear infinite;
+  animation-delay: 0s;
+  left: 10%;
+}
+.particle:nth-child(2) {
+  animation: matrix-rain 6s linear infinite;
+  animation-delay: 1s;
+  left: 20%;
+}
+.particle:nth-child(3) {
+  animation: matrix-rain 9s linear infinite;
+  animation-delay: 2s;
+  left: 30%;
+}
+.particle:nth-child(4) {
+  animation: matrix-rain 7s linear infinite;
+  animation-delay: 0.5s;
+  left: 40%;
+}
+.particle:nth-child(5) {
+  animation: matrix-rain 8s linear infinite;
+  animation-delay: 1.5s;
+  left: 50%;
+}
+.particle:nth-child(6) {
+  animation: matrix-rain 6s linear infinite;
+  animation-delay: 2.5s;
+  left: 60%;
+}
+.particle:nth-child(7) {
+  animation: matrix-rain 9s linear infinite;
+  animation-delay: 0.8s;
+  left: 70%;
+}
+.particle:nth-child(8) {
+  animation: matrix-rain 7s linear infinite;
+  animation-delay: 1.8s;
+  left: 80%;
+}
+.particle:nth-child(9) {
+  animation: matrix-rain 8s linear infinite;
+  animation-delay: 2.8s;
+  left: 90%;
+}
+
+/* Mathematical symbol animations */
+.math-symbol {
+  position: absolute;
+  font-size: 2rem;
+  color: var(--accent);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.math-symbol:nth-child(1) {
+  animation: geometric-spin 10s linear infinite;
+  top: 10%;
+  left: 15%;
+}
+.math-symbol:nth-child(2) {
+  animation: float 8s ease-in-out infinite;
+  top: 20%;
+  right: 20%;
+  animation-delay: 1s;
+}
+.math-symbol:nth-child(3) {
+  animation: geometric-spin 12s linear infinite reverse;
+  bottom: 30%;
+  left: 10%;
+  animation-delay: 2s;
+}
+.math-symbol:nth-child(4) {
+  animation: float 6s ease-in-out infinite;
+  bottom: 20%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+/* Glowing borders for interactive elements */
+.glow-border {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+  border-radius: inherit;
+  z-index: -1;
+  animation: geometric-spin 3s linear infinite;
+  pointer-events: none;
+}
+
+/* Holographic text effect */
+.holographic-text {
+  background: linear-gradient(45deg, var(--primary), var(--accent), var(--chart-3), var(--primary));
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hologram-glitch 4s ease-in-out infinite;
+}
